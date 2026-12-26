@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles - DriveEase</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .vehicles-page {
+            min-height: 70vh;
+            padding: 64px 8%;
+            background: #f4f7fb;
+        }
+
+        .vehicles-heading {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .vehicles-heading h1 {
+            color: #10233f;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .vehicles-heading p {
+            margin-top: 8px;
+            color: #68778b;
+        }
+
+        .vehicle-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 28px 0 36px;
+        }
+
+        .vehicle-filters a {
+            padding: 9px 18px;
+            border: 1px solid #dce4ef;
+            border-radius: 24px;
+            color: #25364d;
+            background: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .vehicle-filters a:hover,
+        .vehicle-filters a.active {
+            border-color: #3478f6;
+            color: #fff;
+            background: #3478f6;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            max-width: 1200px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin: 0 auto;
+        }
+
+        .vehicle-card {
+            overflow: hidden;
+            border: 1px solid #e4eaf2;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 14px 36px rgba(16, 35, 63, 0.09);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 42px rgba(16, 35, 63, 0.14);
+        }
+
+        .vehicle-image {
+            display: grid;
+            min-height: 190px;
+            place-items: center;
+            background: linear-gradient(135deg, #dce9ff, #f7f9fd);
+            font-size: 5rem;
+        }
+
+        .vehicle-info {
+            padding: 22px;
+        }
+
+        .vehicle-info h2 {
+            margin-bottom: 12px;
+            color: #10233f;
+            font-size: 1.35rem;
+        }
+
+        .vehicle-info p {
+            margin: 6px 0;
+            color: #68778b;
+            overflow-wrap: anywhere;
+        }
+
+        .vehicle-price {
+            margin: 16px 0;
+            color: #10233f;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .vehicle-price span {
+            color: #68778b;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .details-button {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 9px;
+            color: #fff;
+            background: #10233f;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .details-button:hover {
+            background: #3478f6;
+        }
+
+        .vehicles-message {
+            max-width: 700px;
+            margin: 24px auto;
+            padding: 18px;
+            border-radius: 10px;
+            color: #526071;
+            background: #fff;
+            text-align: center;
+        }
+
+        .vehicles-error {
+            color: #8b2630;
+            background: #fdebed;
+        }
+
+        @media (max-width: 900px) {
+            .vehicle-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .vehicles-page {
+                padding: 48px 6%;
+            }
+
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="{{ url_for('home') }}">DriveEase</a>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('vehicles') }}">Vehicles</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a class="nav-register" href="{{ url_for('register') }}">Register</a>
+        </nav>
+    </header>
+
+    <main class="vehicles-page">
+        <div class="vehicles-heading">
+            <h1>Find Your Ride</h1>
+            <p>Browse available vehicles and choose the right one for your trip.</p>
+        </div>
+
+        <nav class="vehicle-filters" aria-label="Filter vehicles by category">
+            {% for category in categories %}
+                <a
+                    href="{{ url_for('vehicles', category=category) }}"
+                    class="{% if selected_category == category %}active{% endif %}"
+                    {% if selected_category == category %}aria-current="page"{% endif %}
+                >
+                    {{ category }}
+                </a>
+            {% endfor %}
+        </nav>
+
+        {% if error_message %}
+            <p class="vehicles-message vehicles-error">{{ error_message }}</p>
+        {% elif vehicles %}
+            <section class="vehicle-grid" aria-label="Available vehicles">
+                {% for vehicle in vehicles %}
+                    <article class="vehicle-card">
+                        <div class="vehicle-image" aria-hidden="true">
+                            {% if vehicle.category == "Car" %}🚗
+                            {% elif vehicle.category == "Bike" %}🏍️
+                            {% else %}🛵
+                            {% endif %}
+                        </div>
+
+                        <div class="vehicle-info">
+                            <h2>{{ vehicle.model }}</h2>
+                            <p>Brand: Not stored in the Vehicle table</p>
+                            <p>Model: {{ vehicle.model }}</p>
+                            <p>Category: {{ vehicle.category }}</p>
+                            <p>Registration: {{ vehicle.registration_no }}</p>
+
+                            <p class="vehicle-price">
+                                ₹{{ "%.2f"|format(vehicle.price_per_day) }}
+                                <span>/ day</span>
+                            </p>
+
+                            <a class="details-button"
+                               href="{{ url_for('vehicle_details', vehicle_id=vehicle.vehicle_id) }}">
+                                View Details
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <p class="vehicles-message">
+                No available vehicles found in this category.
+            </p>
+        {% endif %}
+    </main>
+</body>
+</html>

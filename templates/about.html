@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - DriveEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .about-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+        .about-container h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .about-tagline {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 35px;
+        }
+        .about-section {
+            background: #fff;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        .about-section h2 {
+            margin-bottom: 15px;
+        }
+        .about-section li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>DriveEase</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('vehicles') }}">Vehicles</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+</header>
+
+<main class="about-container">
+
+    <h1>About DriveEase</h1>
+    <p class="about-tagline">Making Every Journey Easier</p>
+
+    <section class="about-section">
+        <h2>Who We Are</h2>
+        <p>
+            DriveEase is a vehicle rental and reservation management
+            platform designed to make renting vehicles simple,
+            convenient and reliable.
+        </p>
+        <p>
+            Our platform allows customers to explore and rent
+            different types of vehicles, including cars, bikes
+            and scooters, according to their travel needs.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to provide an easy-to-use platform
+            that simplifies vehicle booking and makes
+            transportation more accessible.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>What We Offer</h2>
+        <ul>
+            <li>Wide range of cars, bikes and scooters.</li>
+            <li>Easy customer registration and login.</li>
+            <li>Simple online vehicle reservation.</li>
+            <li>Transparent rental pricing.</li>
+            <li>Convenient payment management.</li>
+            <li>Booking and rental management.</li>
+        </ul>
+    </section>
+
+</main>
+
+</body>
+</html>

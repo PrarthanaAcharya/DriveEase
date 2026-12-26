@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ vehicle.model }} - DriveEase</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .details-page {
+            min-height: 75vh;
+            padding: 56px 8%;
+            background: #f4f7fb;
+        }
+
+        .details-back {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #245ed0;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .details-card {
+            display: grid;
+            max-width: 1050px;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            margin: 0 auto;
+            padding: 32px;
+            border: 1px solid #e4eaf2;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 14px 36px rgba(16, 35, 63, 0.09);
+        }
+
+        .details-image {
+            display: grid;
+            min-height: 330px;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #dce9ff, #f7f9fd);
+            font-size: clamp(7rem, 16vw, 12rem);
+        }
+
+        .details-content h1 {
+            margin-bottom: 8px;
+            color: #10233f;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+        }
+
+        .details-category {
+            margin-bottom: 24px;
+            color: #68778b;
+        }
+
+        .details-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .details-item {
+            padding: 12px;
+            border-radius: 9px;
+            background: #f4f7fb;
+            overflow-wrap: anywhere;
+        }
+
+        .details-item dt {
+            color: #68778b;
+            font-size: 0.88rem;
+        }
+
+        .details-item dd {
+            margin-top: 4px;
+            color: #10233f;
+            font-weight: 700;
+        }
+
+        .details-price {
+            margin: 20px 0;
+            color: #10233f;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .details-price span {
+            color: #68778b;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .availability {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: #17643a;
+            background: #e4f7ec;
+            font-weight: 700;
+        }
+
+        .availability.unavailable {
+            color: #8b2630;
+            background: #fdebed;
+        }
+
+        .book-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 9px;
+            color: #fff;
+            background: #10233f;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .book-button:hover {
+            background: #3478f6;
+        }
+
+        .book-button.disabled {
+            background: #8a96a6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 760px) {
+            .details-page {
+                padding: 40px 6%;
+            }
+
+            .details-card {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 22px;
+            }
+
+            .details-image {
+                min-height: 230px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .details-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="{{ url_for('home') }}">DriveEase</a>
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('vehicles') }}">Vehicles</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </nav>
+    </header>
+
+    <main class="details-page">
+        <a class="details-back" href="{{ url_for('vehicles') }}">
+            ← Back to vehicles
+        </a>
+
+        <section class="details-card">
+            <div
+                class="details-image"
+                role="img"
+                aria-label="Illustrative vehicle category icon"
+            >
+                {% if vehicle.category == "Car" %}🚗
+                {% elif vehicle.category == "Bike" %}🏍️
+                {% else %}🛵
+                {% endif %}
+            </div>
+
+            <div class="details-content">
+                <h1>{{ vehicle.model }}</h1>
+                <p class="details-category">{{ vehicle.category }}</p>
+
+                <dl class="details-list">
+                    <div class="details-item">
+                        <dt>Vehicle name</dt>
+                        <dd>{{ vehicle.model }}</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Brand</dt>
+                        <dd>Not provided in the database</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Model</dt>
+                        <dd>{{ vehicle.model }}</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Category</dt>
+                        <dd>{{ vehicle.category }}</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Registration number</dt>
+                        <dd>{{ vehicle.registration_no }}</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Fuel type</dt>
+                        <dd>Not provided in the database</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Seating capacity</dt>
+                        <dd>Not provided in the database</dd>
+                    </div>
+                </dl>
+
+                <p class="details-price">
+                    ₹{{ "%.2f"|format(vehicle.price_per_day) }}
+                    <span>/ day</span>
+                </p>
+
+                {% if vehicle.status == "Available" %}
+                    <p class="availability">Available</p>
+                    <br>
+                    <a class="book-button"
+                       href="{{ url_for('booking', vehicle_id=vehicle.vehicle_id) }}">
+                        Book Now
+                    </a>
+                {% else %}
+                    <p class="availability unavailable">
+                        {{ vehicle.status }}
+                    </p>
+                    <br>
+                    <button class="book-button disabled" type="button" disabled>
+                        Not available to book
+                    </button>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

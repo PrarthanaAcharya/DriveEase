@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - DriveEase</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .payment-page {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+
+        .payment-card {
+            padding: 28px;
+            border: 1px solid #e4eaf2;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(16, 35, 63, 0.08);
+        }
+
+        .payment-card h1,
+        .payment-card h2 {
+            color: #10233f;
+        }
+
+        .payment-message,
+        .payment-error {
+            margin: 16px 0;
+            padding: 12px 14px;
+            border-radius: 8px;
+        }
+
+        .payment-message {
+            color: #17643a;
+            background: #effaf3;
+        }
+
+        .payment-error {
+            color: #8b2630;
+            background: #fdebed;
+        }
+
+        .payment-detail {
+            margin: 10px 0;
+        }
+
+        .payment-form {
+            margin-top: 24px;
+        }
+
+        .payment-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .payment-form select,
+        .payment-form button {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .payment-form select {
+            border: 1px solid #cfd8e5;
+            background: #fff;
+        }
+
+        .payment-form button {
+            margin-top: 16px;
+            border: 0;
+            color: #fff;
+            background: #10233f;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .payment-form button:hover {
+            background: #3478f6;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="{{ url_for('home') }}">DriveEase</a>
+        <nav class="nav-links">
+            <a href="{{ url_for('vehicles') }}">Vehicles</a>
+        </nav>
+    </header>
+
+    <main class="payment-page">
+        <section class="payment-card">
+            <h1>Payment</h1>
+
+            {% if payment_message %}
+                <p class="payment-message" role="status">
+                    {{ payment_message }}
+                </p>
+            {% endif %}
+
+            {% if error_message %}
+                <p class="payment-error" role="alert">{{ error_message }}</p>
+            {% endif %}
+
+            {% if booking %}
+                <h2>Booking details</h2>
+                <p class="payment-detail">
+                    Booking ID: {{ booking.booking_id }}
+                </p>
+                <p class="payment-detail">
+                    Vehicle: {{ booking.vehicle_name }}
+                </p>
+                <p class="payment-detail">
+                    Registration: {{ booking.registration_no }}
+                </p>
+                <p class="payment-detail">
+                    Pickup: {{ booking.start_date }}
+                </p>
+                <p class="payment-detail">
+                    Return: {{ booking.end_date }}
+                </p>
+                <p class="payment-detail">
+                    Total amount: ₹{{ "%.2f"|format(booking.total_amount) }}
+                </p>
+
+                {% if payment %}
+                    <h2>Payment receipt</h2>
+                    <p>Payment ID: {{ payment.payment_id }}</p>
+                    <p>Method: {{ payment.payment_method }}</p>
+                    <p>Amount: ₹{{ "%.2f"|format(payment.amount) }}</p>
+                    <p>Payment date: {{ payment.payment_date }}</p>
+                    <p>Status: {{ payment.payment_status }}</p>
+                {% else %}
+                    <form
+                        class="payment-form"
+                        method="post"
+                        action="{{ url_for('payment', booking_id=booking.booking_id) }}"
+                    >
+                        <label for="payment_method">Payment method</label>
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="">Select a method</option>
+                            {% for method in payment_methods %}
+                                <option
+                                    value="{{ method }}"
+                                    {% if selected_method == method %}selected{% endif %}
+                                >
+                                    {{ method }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Pay Now</button>
+                    </form>
+                    <p>This is a simulated payment. Do not enter card details.</p>
+                {% endif %}
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
